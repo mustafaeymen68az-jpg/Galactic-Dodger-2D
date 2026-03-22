@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galactic Dodger 2D</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <h1 class="game-title">Galactic <span>Dodger</span></h1>
+            <div class="menu-buttons">
+                <button id="btn-play" class="cyber-btn">OYNA</button>
+                <button id="btn-character" class="cyber-btn">KARAKTERLER</button>
+                <button id="btn-settings" class="cyber-btn">AYARLAR</button>
+                <button id="btn-credits" class="cyber-btn">YAPIMCILAR</button>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-menu" class="screen">
+            <h2>Ayarlar & Kontroller</h2>
+            <div class="settings-content">
+                <div class="controls-info">
+                    <div class="key-wrap"><div class="key">W</div><p>Yukarı / Zıpla</p></div>
+                    <div class="key-row">
+                        <div class="key-wrap"><div class="key">A</div><p>Sol</p></div>
+                        <div class="key-wrap"><div class="key">S</div><p>Aşağı / İn</p></div>
+                        <div class="key-wrap"><div class="key">D</div><p>Sağ</p></div>
+                    </div>
+                    <div class="key-wrap" style="margin-top: 1rem;"><div class="key" style="width: 140px;">SPACE</div><p>Özel Hareket (Orman)</p></div>
+                </div>
+                
+                <div class="audio-settings">
+                    <div class="audio-option">
+                        <span>Müzik</span>
+                        <label class="switch">
+                            <input type="checkbox" id="music-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="audio-option">
+                        <span>Ses Efektleri</span>
+                        <label class="switch">
+                            <input type="checkbox" id="sfx-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <button class="cyber-btn btn-back">GERİ</button>
+        </div>
+
+        <!-- Credits Screen -->
+        <div id="credits-menu" class="screen">
+            <h2>Yapımcılar</h2>
+            <div class="credits-info">
+                <p>Tasarım ve Kodlama</p>
+                <h3>Mustafa Eymen Kılıç</h3>
+                <p>İyi oyunlar!</p>
+            </div>
+            <button class="cyber-btn btn-back">GERİ</button>
+        </div>
+
+        <!-- Difficulty Selection Screen -->
+        <div id="difficulty-menu" class="screen">
+            <h2>Zorluk Seç</h2>
+            <div class="difficulty-buttons">
+                <button class="cyber-btn btn-diff" data-diff="easy">KOLAY</button>
+                <button class="cyber-btn btn-diff" data-diff="medium">ORTA</button>
+                <button class="cyber-btn btn-diff" data-diff="hard">ZOR</button>
+            </div>
+            <button class="cyber-btn btn-back">GERİ</button>
+        </div>
+
+        <!-- Map Selection Screen -->
+        <div id="map-menu" class="screen">
+            <h2>Harita Seç</h2>
+            <div class="maps-container">
+                <div class="map-card" data-map="space">
+                    <div class="map-img space-img"></div>
+                    <h3>Uzay</h3>
+                </div>
+                <div class="map-card" data-map="mars">
+                    <div class="map-img mars-img"></div>
+                    <h3>Mars</h3>
+                </div>
+                <div class="map-card" data-map="earth">
+                    <div class="map-img earth-img"></div>
+                    <h3>Dünya</h3>
+                </div>
+                <!-- Yeni Harita: Buzul -->
+                <div class="map-card" data-map="ice">
+                    <div class="map-img ice-img"></div>
+                    <h3>Buzul</h3>
+                </div>
+                <!-- Yeni Harita: Çöl -->
+                <div class="map-card" data-map="desert">
+                    <div class="map-img desert-img"></div>
+                    <h3>Çöl</h3>
+                </div>
+                <!-- Wilson Haritası: Çiftlik -->
+                <div class="map-card" data-map="farm">
+                    <div class="map-img farm-img"></div>
+                    <h3>Çiftlik</h3>
+                </div>
+                <!-- Punch Haritası: Orman -->
+                <div class="map-card" data-map="jungle">
+                    <div class="map-img jungle-img"></div>
+                    <h3>Orman</h3>
+                </div>
+            </div>
+            <button class="cyber-btn btn-back">GERİ</button>
+        </div>
+
+        <!-- Character Selection Screen -->
+        <div id="character-menu" class="screen">
+            <h2>Karakter Seç</h2>
+            <div class="maps-container">
+                <!-- Karakterler -->
+                <div class="char-card selected" data-char="greeny">
+                    <canvas class="char-preview" width="60" height="60" data-char="greeny"></canvas>
+                    <h3>Greeny</h3>
+                </div>
+                <!-- Yeni Karakter: Penguen -->
+                <div class="char-card" data-char="penguin">
+                    <canvas class="char-preview" width="60" height="60" data-char="penguin"></canvas>
+                    <h3>Penguen</h3>
+                </div>
+                <!-- Yeni Karakter: Uzaylı -->
+                <div class="char-card" data-char="alien">
+                    <canvas class="char-preview" width="60" height="60" data-char="alien"></canvas>
+                    <h3>Uzaylı</h3>
+                </div>
+                <!-- Yeni Karakter: İnsan -->
+                <div class="char-card" data-char="human">
+                    <canvas class="char-preview" width="60" height="60" data-char="human"></canvas>
+                    <h3>İnsan</h3>
+                </div>
+
+                <!-- Yeni Karakter: Wilson (Tavuk) -->
+                <div class="char-card" data-char="wilson">
+                    <canvas class="char-preview" width="60" height="60" data-char="wilson"></canvas>
+                    <h3>Wilson</h3>
+                </div>
+                <!-- Yeni Karakter: Punch (Maymun) -->
+                <div class="char-card" data-char="punch">
+                    <canvas class="char-preview" width="60" height="60" data-char="punch"></canvas>
+                    <h3>Punch</h3>
+                </div>
+            </div>
+            <button class="cyber-btn btn-back">GERİ</button>
+        </div>
+
+        <!-- Game Interface -->
+        <div id="game-ui" class="screen">
+            <div class="hud">
+                <div class="score-container">
+                    <div id="score-display">Skor: 0</div>
+                    <div id="high-score-display">En Yüksek: 0</div>
+                </div>
+                <div class="health-container">
+                    <span>CAN</span>
+                    <div class="health-bar-bg">
+                        <div id="health-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+            <canvas id="game-canvas"></canvas>
+            
+            <!-- Game Over Overlay -->
+            <div id="game-over" class="overlay hidden">
+                <h2>OYUN BİTTİ</h2>
+                <div class="final-stats">
+                    <p>Skor: <span id="final-score">0</span></p>
+                    <p>En Yüksek Skor: <span id="final-high-score">0</span></p>
+                </div>
+                <button id="btn-restart" class="cyber-btn">TEKRAR OYNA</button>
+                <button id="btn-menu" class="cyber-btn">ANA MENÜ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
